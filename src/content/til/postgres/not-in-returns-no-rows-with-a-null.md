@@ -2,7 +2,7 @@
 title: "NOT IN returns no rows when its list has a NULL"
 date: 2026-11-23
 category: Postgres
-topic: "NULL"
+topic: SQL
 ---
 To find companies without ledger entries, this query looks right:
 

@@ -22,7 +22,7 @@ The note starts here. Use `##` for sections, the title is already the page headi
 - `updated: 2026-12-01` is optional. It shows an "Updated" date on the note.
 - `draft: true` shows the note in `npm run dev` but leaves it out of the built site.
 
-Quote values that YAML would read as something else, like `"NULL"`, `"true"` or `"2026"`.
+Quote values that YAML would read as something else, like `"null"`, `"true"` or `"2026"`.
 
 ## Run locally
 
