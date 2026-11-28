@@ -27,11 +27,11 @@ The query must use the same expression as the index, `reverse(email)`.
 
 ## Don't forget text_pattern_ops
 
-Most databases use a locale collation such as `en_US.UTF-8`. With one, a
-plain B-tree index can't serve `LIKE 'abc%'`, because it sorts text by
-locale rules, not byte by byte. `text_pattern_ops` builds the index in
-byte order, which is what `LIKE` needs. A database with the `C` collation
-doesn't need it.
+A B-tree index sorts text by the database collation. Most databases use a
+locale collation such as `en_US.UTF-8`, which sorts by language rules, not
+byte by byte. `LIKE 'abc%'` needs byte order, so it can't use that index.
+
+`text_pattern_ops` builds the index in byte order instead.
 
 I tested it on Postgres 18 with an `en_US.utf8` database and 200,000
 emails, searching for `'%@tiny.io'`. With
@@ -39,10 +39,19 @@ emails, searching for `'%@tiny.io'`. With
 table, even with `enable_seqscan = off`. With `text_pattern_ops`, it used
 the index:
 
+```sql
+EXPLAIN (COSTS OFF)
+SELECT *
+FROM users
+WHERE reverse(email) LIKE reverse('%@tiny.io');
 ```
-Bitmap Index Scan on users_email_rev
-  Index Cond: ((reverse(email) ~>=~ 'oi.ynit@'::text)
-           AND (reverse(email) ~<~ 'oi.ynitA'::text))
+
+```
+Bitmap Heap Scan on users
+  Filter: (reverse(email) ~~ 'oi.ynit@%'::text)
+  ->  Bitmap Index Scan on users_email_rev
+        Index Cond: ((reverse(email) ~>=~ 'oi.ynit@'::text)
+                 AND (reverse(email) ~<~ 'oi.ynitA'::text))
 ```
 
 ## References
