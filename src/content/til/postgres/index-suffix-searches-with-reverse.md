@@ -45,13 +45,7 @@ Bitmap Index Scan on users_email_rev
            AND (reverse(email) ~<~ 'oi.ynitA'::text))
 ```
 
-## When to use something else
-
-This only covers suffixes. For a search anywhere in the text, such as
-`LIKE '%corp%'`, use a trigram index from the `pg_trgm` extension.
-
 ## References
 
 - [Understanding the power of data types](https://postgres-data-types.pvh.ca/#13), Peter van Hardenberg: the talk with this tip
 - [Operator classes and operator families](https://www.postgresql.org/docs/current/indexes-opclass.html): why `text_pattern_ops` exists
-- [pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html)
