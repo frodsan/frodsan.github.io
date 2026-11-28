@@ -11,7 +11,6 @@ export async function getStaticPaths() {
 const { note } = Astro.props as { note: Note };
 const { Content } = await render(note);
 const { title, date, updated, category, topic } = note.data;
-const sourceUrl = `https://github.com/frodsan/frodsan.github.io/blob/main/src/content/til/${note.id}.md`;
 ---
 
 <Base title={title}>
@@ -32,7 +31,6 @@ const sourceUrl = `https://github.com/frodsan/frodsan.github.io/blob/main/src/co
     </div>
     <footer class="note-footer">
       <a href="/">All notes</a>
-      <a href={sourceUrl}>View source on GitHub</a>
     </footer>
   </article>
 </Base>

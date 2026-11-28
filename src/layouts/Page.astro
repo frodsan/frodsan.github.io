@@ -7,7 +7,7 @@ const { frontmatter } = Astro.props;
 <Base title={frontmatter.title} description={frontmatter.description}>
   <article class="note">
     <header>
-      <h1>{frontmatter.title}</h1>
+      <h1>{frontmatter.heading ?? frontmatter.title}</h1>
     </header>
     <div class="prose">
       <slot />

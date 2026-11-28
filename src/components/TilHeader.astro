@@ -1,4 +1,5 @@
 ---
+// The header of both TIL views, so the title and subtitle stay the same when you switch tabs.
 interface Props {
   active: "date" | "category";
 }
@@ -6,6 +7,13 @@ interface Props {
 const { active } = Astro.props;
 ---
 
+<section class="intro">
+  <h1>Today I learned</h1>
+  <p>
+    Short notes on things I learn at work and on my own. Mostly Postgres, Ruby, and lately Rust.
+    More <a href="/about/">about me</a>.
+  </p>
+</section>
 <nav class="tabs" aria-label="Sort notes">
   <a href="/" aria-current={active === "date" ? "page" : undefined}>Latest</a>
   <a href="/til/categories/" aria-current={active === "category" ? "page" : undefined}>By category</a>

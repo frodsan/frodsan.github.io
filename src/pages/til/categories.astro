@@ -1,18 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NoteList from "../../components/NoteList.astro";
-import SortTabs from "../../components/SortTabs.astro";
+import TilHeader from "../../components/TilHeader.astro";
 import { getNotes, groupByCategory } from "../../lib/til";
 
 const categories = groupByCategory(await getNotes());
 ---
 
 <Base title="TIL by category">
-  <section class="intro">
-    <h1>Today I learned</h1>
-    <p>Notes grouped by category and topic.</p>
-  </section>
-  <SortTabs active="category" />
+  <TilHeader active="category" />
   {
     categories.map((category) => (
       <section class="category">

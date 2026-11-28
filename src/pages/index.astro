@@ -1,20 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import NoteList from "../components/NoteList.astro";
-import SortTabs from "../components/SortTabs.astro";
+import TilHeader from "../components/TilHeader.astro";
 import { getNotes } from "../lib/til";
 
 const notes = await getNotes();
 ---
 
 <Base>
-  <section class="intro">
-    <h1>Today I learned</h1>
-    <p>
-      Short notes on things I learn at work and on my own. Mostly Postgres, Ruby, and lately Rust.
-      More <a href="/about/">about me</a>.
-    </p>
-  </section>
-  <SortTabs active="date" />
+  <TilHeader active="date" />
   <NoteList notes={notes} />
 </Base>
