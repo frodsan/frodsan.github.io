@@ -1,0 +1,23 @@
+---
+import Base from "../../../layouts/Base.astro";
+import NoteList from "../../../components/NoteList.astro";
+import { categorySlug, getNotes, type Note } from "../../../lib/til";
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const bySlug = Map.groupBy(notes, categorySlug);
+  return [...bySlug.entries()].map(([category, notes]) => ({ params: { category }, props: { notes } }));
+}
+
+const { notes } = Astro.props as { notes: Note[] };
+const name = notes[0].data.category;
+---
+
+<Base title={`${name} notes`}>
+  <section class="intro">
+    <p class="breadcrumb"><a href="/til/categories/">All categories</a></p>
+    <h1>{name}</h1>
+    <p>{notes.length} {notes.length === 1 ? "note" : "notes"}</p>
+  </section>
+  <NoteList notes={notes} showCategory={false} />
+</Base>

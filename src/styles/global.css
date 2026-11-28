@@ -1,0 +1,453 @@
+/* Colors and fonts follow Notion's light theme. Article text uses a serif, like Medium. */
+:root {
+  --text: #37352f;
+  --muted: #787774;
+  --faint: #9b9a97;
+  --border: #e9e9e7;
+  --hover: #f1f1ef;
+  --link: #37352f;
+  --accent: #2383e2;
+  --code-bg: #f7f6f3;
+  --inline-code: #eb5757;
+  --tag-bg: #e3e2e0;
+  --tag-muted-bg: #f1f1ef;
+
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --width: 42rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(35, 131, 226, 0.2);
+}
+
+/* Header and footer */
+
+.site-header,
+.site-footer,
+main {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.site-name {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.site-header nav a,
+.tabs a {
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.tabs a:hover {
+  background: var(--hover);
+}
+
+.site-header nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+.site-footer {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 5rem;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  color: var(--faint);
+  font-size: 0.875rem;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+/* Lists of notes */
+
+.intro {
+  margin: 3rem 0 2rem;
+}
+
+.intro h1,
+.note header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--text);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.tabs a[aria-current="page"] {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-list li {
+  margin: 0 -0.75rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+}
+
+.note-list li:hover {
+  background: #fafaf9;
+}
+
+.note-title {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.note-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+}
+
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tag {
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+a.tag:hover {
+  background: #d3d1cb;
+}
+
+.tag-muted {
+  background: var(--tag-muted-bg);
+  color: var(--muted);
+}
+
+.tag-draft {
+  background: #fdecc8;
+  color: #6f4a0e;
+}
+
+.category {
+  margin-top: 2.5rem;
+}
+
+.category h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.category h2 a {
+  text-decoration: none;
+}
+
+.category h3 {
+  margin: 1.25rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* A single note */
+
+.note header {
+  margin: 3rem 0 2.5rem;
+}
+
+.note header .note-meta {
+  margin-bottom: 1rem;
+}
+
+.note-dates {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.note-footer a {
+  text-decoration: none;
+}
+
+.note-footer a:hover {
+  color: var(--text);
+}
+
+/* Article text */
+
+.prose {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table {
+  margin: 0 0 1.5rem;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 2.5rem 0 0.75rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: rgba(55, 53, 47, 0.4);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--text);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin: 0.35rem 0;
+}
+
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--text);
+}
+
+.prose hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+
+/* Code */
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: rgba(135, 131, 120, 0.15);
+  color: var(--inline-code);
+}
+
+.code-block {
+  position: relative;
+  margin: 0 0 1.5rem;
+}
+
+.prose pre {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  /* Shiki sets an inline background. Use the Notion code color instead. */
+  background-color: var(--code-bg) !important;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.prose pre code {
+  font-size: 0.875rem;
+}
+
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.code-block:hover .copy,
+.copy:focus-visible {
+  opacity: 1;
+}
+
+.copy:hover {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .intro h1,
+  .note header h1 {
+    font-size: 2rem;
+  }
+
+  .prose {
+    font-size: 1.0625rem;
+  }
+
+  .prose pre {
+    margin-right: -1.25rem;
+    margin-left: -1.25rem;
+    border-radius: 0;
+  }
+}
+
+/* Touch screens have no hover, and the button would cover the code. */
+@media (hover: none) {
+  .copy {
+    display: none;
+  }
+}

@@ -1,0 +1,38 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { categoryUrl, formatDate, getNotes, type Note } from "../../lib/til";
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props as { note: Note };
+const { Content } = await render(note);
+const { title, date, updated, category, topic } = note.data;
+const sourceUrl = `https://github.com/frodsan/frodsan.github.io/blob/main/src/content/til/${note.id}.md`;
+---
+
+<Base title={title}>
+  <article class="note">
+    <header>
+      <div class="note-meta">
+        <a class="tag" href={categoryUrl(note)}>{category}</a>
+        {topic && <span class="tag tag-muted">{topic}</span>}
+      </div>
+      <h1>{title}</h1>
+      <p class="note-dates">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {updated && <span>· Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="note-footer">
+      <a href="/">All notes</a>
+      <a href={sourceUrl}>View source on GitHub</a>
+    </footer>
+  </article>
+</Base>

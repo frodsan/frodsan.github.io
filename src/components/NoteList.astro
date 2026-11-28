@@ -1,0 +1,33 @@
+---
+import { categoryUrl, formatDate, noteUrl, type Note } from "../lib/til";
+
+interface Props {
+  notes: Note[];
+  showCategory?: boolean;
+  showTopic?: boolean;
+}
+
+const { notes, showCategory = true, showTopic = true } = Astro.props;
+---
+
+<ul class="note-list">
+  {
+    notes.map((note) => (
+      <li>
+        <a class="note-title" href={noteUrl(note)}>
+          {note.data.title}
+        </a>
+        <div class="note-meta">
+          <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time>
+          {showCategory && (
+            <a class="tag" href={categoryUrl(note)}>
+              {note.data.category}
+            </a>
+          )}
+          {showTopic && note.data.topic && <span class="tag tag-muted">{note.data.topic}</span>}
+          {note.data.draft && <span class="tag tag-draft">Draft</span>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

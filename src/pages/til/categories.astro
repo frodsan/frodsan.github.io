@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import NoteList from "../../components/NoteList.astro";
+import SortTabs from "../../components/SortTabs.astro";
+import { getNotes, groupByCategory } from "../../lib/til";
+
+const categories = groupByCategory(await getNotes());
+---
+
+<Base title="TIL by category">
+  <section class="intro">
+    <h1>Today I learned</h1>
+    <p>Notes grouped by category and topic.</p>
+  </section>
+  <SortTabs active="category" />
+  {
+    categories.map((category) => (
+      <section class="category">
+        <h2>
+          <a href={`/til/${category.slug}/`}>{category.name}</a>
+        </h2>
+        {category.topics.map(([topic, notes]) => (
+          <>
+            {topic && <h3>{topic}</h3>}
+            <NoteList notes={notes} showCategory={false} showTopic={false} />
+          </>
+        ))}
+      </section>
+    ))
+  }
+</Base>

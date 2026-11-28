@@ -1,0 +1,12 @@
+---
+interface Props {
+  active: "date" | "category";
+}
+
+const { active } = Astro.props;
+---
+
+<nav class="tabs" aria-label="Sort notes">
+  <a href="/" aria-current={active === "date" ? "page" : undefined}>Latest</a>
+  <a href="/til/categories/" aria-current={active === "category" ? "page" : undefined}>By category</a>
+</nav>

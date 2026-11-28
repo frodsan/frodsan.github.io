@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const site = "Francesco";
+const { title, description = "Short notes on things I learn, mostly about Postgres and Ruby." } = Astro.props;
+const pageTitle = title ? `${title} · ${site}` : site;
+const path = Astro.url.pathname;
+const isTil = path === "/" || path.startsWith("/til/");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="TIL" href="/rss.xml" />
+    <meta property="og:title" content={title ?? site} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="/">{site}</a>
+      <nav>
+        <a href="/" aria-current={isTil ? "page" : undefined}>TIL</a>
+        <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>About</a>
+        <a href="https://github.com/frodsan">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <a href="/rss.xml">RSS</a>
+      <span>·</span>
+      <a href="https://github.com/frodsan/frodsan.github.io">Source</a>
+    </footer>
+    <script>
+      // Adds a copy button to every code block.
+      for (const pre of document.querySelectorAll("pre.astro-code")) {
+        const button = document.createElement("button");
+        button.className = "copy";
+        button.type = "button";
+        button.textContent = "Copy";
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(pre.querySelector("code")?.innerText ?? "");
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = "Copy"), 1500);
+        });
+        const wrapper = document.createElement("div");
+        wrapper.className = "code-block";
+        pre.replaceWith(wrapper);
+        wrapper.append(pre, button);
+      }
+    </script>
+  </body>
+</html>
