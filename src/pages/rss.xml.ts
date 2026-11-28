@@ -5,7 +5,7 @@ import { getNotes, noteUrl } from "../lib/til";
 export async function GET(context: APIContext) {
   const notes = await getNotes();
   return rss({
-    title: "Francesco · TIL",
+    title: "frodsan · TIL",
     description: "Short notes on things I learn.",
     site: context.site!,
     items: notes.map((note) => ({
