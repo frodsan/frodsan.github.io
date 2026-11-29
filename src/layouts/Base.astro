@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const site = "frodsan";
+const site = "firehouse";
 const { title, description = "Short notes on things I learn, mostly about Postgres and Ruby." } = Astro.props;
 const pageTitle = title ? `${title} · ${site}` : site;
 const path = Astro.url.pathname;
