@@ -4,7 +4,7 @@ title: About
 heading: "Hi, I'm Francesco 👋"
 ---
 
-I'm a Senior Software Engineer at [Pennylane](https://www.pennylane.com). I work on scaling and database projects. Some of my recent projects:
+I'm a Senior Software Engineer at [Pennylane](https://www.pennylane.com). I work on platform, scaling and database initiatives. Some of my recent projects are:
 
 - Sharding our main PostgreSQL database.
 - Splitting our biggest table: 2.5B rows, 80 columns and 34 indexes.
