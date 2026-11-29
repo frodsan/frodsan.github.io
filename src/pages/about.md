@@ -12,6 +12,4 @@ I'm a Senior Software Engineer at [Pennylane](https://www.pennylane.com). I work
 
 I've worked with Ruby and PostgreSQL since 2011, and they are still my favorite tools. Like many, I no longer write code by hand. AI writes most of it now, and I spend the extra time getting more effective with it, going deeper into PostgreSQL and picking up Rust.
 
-I keep short notes on things I learn in [TIL](https://frodsan.github.io).
-
-You can also write me at [frodsan@me.com](mailto:frodsan@me.com).
+You can reach me at [frodsan@me.com](mailto:frodsan@me.com).
