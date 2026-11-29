@@ -21,6 +21,7 @@ const isTil = path === "/" || path.startsWith("/til/");
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="TIL" href="/rss.xml" />
     <meta property="og:title" content={title ?? site} />
