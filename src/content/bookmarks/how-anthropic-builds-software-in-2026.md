@@ -7,7 +7,13 @@ duration: 1h 50m
 date: 2026-12-01
 ---
 
-- **API rewrite.** A Super Bowl ad drove a traffic spike that left the Python monolith short on CPU. A small team then rewrote the whole API layer in Rust in 5 to 6 months, all at once. Shadow traffic sent each request through both systems. Privacy rules kept them from reading outputs, so they compared requests up to inference and token counts on the way back. About 80% of the PRs that agents opened were not read closely. Linting and static analysis made teams build new features on both sides.
+- **API rewrite.**
+  - A Super Bowl ad drove a traffic spike that left the Python monolith short on CPU.
+  - A small team rewrote the whole API layer in Rust in 5 to 6 months, all at once.
+  - Shadow traffic sent each request through both systems.
+  - Privacy rules kept them from reading outputs, so they compared requests up to inference and token counts on the way back.
+  - About 80% of the PRs that agents opened were not read closely.
+  - Linting and static analysis made teams build new features on both sides.
 - **Onboarding.** Every internal system has an MCP server. New hires ask Claude how a system works and get the answer in the format they want, sometimes as an interactive app.
 - **Teams.** Teams have 5 to 10 people and are more senior than before. Most work runs through one Claude in Slack. The agents talk a lot, for example offering to ping another team whose code looks related. Agents fix CI when a flaky test turns it red.
 - **Code reviews.** A Claude classifier runs on every change. It decides whether a human needs to look, how many people and which teams, or whether the change can merge with no human. Mechanical changes like SDK version bumps skip humans today. Risky changes still get human review.
