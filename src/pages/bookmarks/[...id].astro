@@ -1,0 +1,38 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/til";
+import { getBookmarks, typeLabel, type Bookmark } from "../../lib/bookmarks";
+
+export async function getStaticPaths() {
+  const bookmarks = await getBookmarks();
+  return bookmarks.map((bookmark) => ({ params: { id: bookmark.id }, props: { bookmark } }));
+}
+
+const { bookmark } = Astro.props as { bookmark: Bookmark };
+const { Content } = await render(bookmark);
+const { title, url, source, duration, date } = bookmark.data;
+const host = new URL(url).hostname.replace(/^www\./, "");
+---
+
+<Base title={title} description={`My notes on "${title}" from ${source}.`}>
+  <article class="note">
+    <header>
+      <div class="note-meta">
+        <span class="tag">{typeLabel(bookmark)}</span>
+        <span class="tag tag-muted">{source}</span>
+        {duration && <span>{duration}</span>}
+      </div>
+      <h1>{title}</h1>
+      <p class="note-dates">
+        <a href={url}>{host}</a> · Added <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="note-footer">
+      <a href="/bookmarks/">All bookmarks</a>
+    </footer>
+  </article>
+</Base>

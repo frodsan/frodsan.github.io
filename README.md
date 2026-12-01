@@ -24,6 +24,11 @@ The note starts here. Use `##` for sections, the title is already the page headi
 
 Quote values that YAML would read as something else, like `"null"`, `"true"` or `"2026"`.
 
+## Add a bookmark
+
+Add a markdown file to `src/content/bookmarks/<slug>.md`. It is served at `/bookmarks/<slug>/`.
+The body is the summary, and `src/content.config.ts` lists the frontmatter fields.
+
 ## Run locally
 
 ```sh

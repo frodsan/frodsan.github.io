@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/til";
+import { bookmarkUrl, getBookmarks, typeLabel } from "../../lib/bookmarks";
+
+const bookmarks = await getBookmarks();
+const description = "Videos, articles and links I found interesting, with what I took from each.";
+---
+
+<Base title="Bookmarks" description={description}>
+  <section class="intro">
+    <h1>Bookmarks</h1>
+    <p>{description}</p>
+  </section>
+  <ul class="note-list">
+    {
+      bookmarks.map((bookmark) => (
+        <li>
+          <a class="note-title" href={bookmarkUrl(bookmark)}>
+            {bookmark.data.title}
+          </a>
+          <div class="note-meta">
+            <time datetime={bookmark.data.date.toISOString()}>{formatDate(bookmark.data.date)}</time>
+            <span class="tag">{typeLabel(bookmark)}</span>
+            <span class="tag tag-muted">{bookmark.data.source}</span>
+            {bookmark.data.draft && <span class="tag tag-draft">Draft</span>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
