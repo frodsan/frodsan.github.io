@@ -32,6 +32,7 @@ const isTil = path === "/" || path.startsWith("/til/");
       <a class="site-name" href="/">{site}</a>
       <nav>
         <a href="/" aria-current={isTil ? "page" : undefined}>TIL</a>
+        <a href="/bookmarks/" aria-current={path.startsWith("/bookmarks/") ? "page" : undefined}>Bookmarks</a>
         <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>About</a>
         <a href="https://github.com/frodsan">GitHub</a>
       </nav>

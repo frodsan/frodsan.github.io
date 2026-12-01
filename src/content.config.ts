@@ -16,4 +16,18 @@ const til = defineCollection({
   }),
 });
 
-export const collections = { til };
+// Each bookmark lives in src/content/bookmarks/<slug>.md. The body is my summary.
+const bookmarks = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/bookmarks" }),
+  schema: z.object({
+    title: z.string(),
+    url: z.string().url(),
+    source: z.string(),
+    type: z.enum(["video", "article", "link"]),
+    duration: z.string().optional(),
+    date: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { til, bookmarks };

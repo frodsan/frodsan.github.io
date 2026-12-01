@@ -24,6 +24,29 @@ The note starts here. Use `##` for sections, the title is already the page headi
 
 Quote values that YAML would read as something else, like `"null"`, `"true"` or `"2026"`.
 
+## Add a bookmark
+
+Add a markdown file to `src/content/bookmarks/<slug>.md`. It is served at `/bookmarks/<slug>/`. The body is the summary.
+
+```markdown
+---
+title: "How Anthropic builds software in 2026 with Katelyn Lesse"
+url: https://www.youtube.com/watch?v=9oNvKMd7xJo
+source: The Pragmatic Engineer
+type: video
+duration: 1h 50m
+date: 2026-12-01
+---
+
+- **API rewrite.** What I found important.
+```
+
+- `type` is `video`, `article` or `link`.
+- `source` is the publication, channel or author.
+- `duration` is optional. Use it for videos and podcasts.
+- `date` is the day I added the bookmark.
+- `draft: true` works the same as for notes.
+
 ## Run locally
 
 ```sh
