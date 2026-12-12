@@ -4,7 +4,7 @@ title: About
 heading: "Hi, I'm Francesco 👋"
 ---
 
-I've been working with Ruby and PostgreSQL since 2011, and I still love them.
+I've been working with Ruby and PostgreSQL since 2011, and they're still my favorite tools.
 
 Today I'm a Senior Software Engineer at [Pennylane](https://www.pennylane.com/fr/careers), mostly working on scaling and database problems. Some recent projects:
 
