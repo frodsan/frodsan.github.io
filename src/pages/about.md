@@ -6,7 +6,7 @@ heading: "Hi, I'm Francesco 👋"
 
 I've worked with Ruby and PostgreSQL since 2011, and they are still my favorite tools.
 
-I'm a Senior Software Engineer at [Pennylane](https://www.pennylane.com). I like to work on scaling and database problems. Lately, I've been working on:
+Today I'm a Senior Software Engineer at [Pennylane](https://www.pennylane.com), mostly working on scaling and database problems. Some recent projects:
 
 - Sharding our main PostgreSQL database.
 - Splitting our biggest table: 2.5B rows, 80 columns and 34 indexes.
